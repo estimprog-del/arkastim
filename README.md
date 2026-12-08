@@ -204,6 +204,16 @@ La ruta `/arkastim/` está asumida en varios lugares. Cámbiala en:
 
 Con otro nombre de repositorio, por ejemplo `mi-juego`, usa `/mi-juego/` en todos ellos.
 
+### Si la web publicada muestra errores 404 de `/src/main.ts` o `/manifest.json`
+
+Eso significa que GitHub Pages está publicando la rama `main` tal cual (el código fuente), no el resultado de `npm run build`. La solución es:
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions** (no «Deploy from a branch»).
+2. Volver a ejecutar el workflow **Deploy ARKASTIM to GitHub Pages** desde la pestaña Actions (o hacer un nuevo push a `main`).
+3. Recargar con caché limpia.
+
+El workflow intenta configurar esa opción automáticamente si el token tiene permiso de Pages; si no, muestra un aviso y hay que hacerlo a mano.
+
 ---
 
 ## Tests y auditorías
