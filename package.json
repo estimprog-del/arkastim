@@ -1,0 +1,21 @@
+{
+  "name": "arkastim",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ARKASTIM · arcade moderno de rompe-ladrillos con motor propio en Canvas y TypeScript",
+  "author": "estimprog <estimprog@gmail.com>",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/generate-sw.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

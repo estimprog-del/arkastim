@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="ARKASTIM: arcade moderno de rompe-ladrillos con 10 niveles, power-ups, fondos procedurales y sonido sintetizado. Juega gratis en el navegador." />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="author" content="estimprog" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ARKASTIM" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ARKASTIM · Arcade de ladrillos" />
+    <meta property="og:description" content="Rompe. Rebota. Repite. 10 niveles, power-ups y estética neón." />
+    <meta property="og:image" content="icons/icon-512.png" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>ARKASTIM · Arcade de ladrillos</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="brand-home" type="button" aria-label="ARKASTIM · Ir al inicio">ARKA<span>STIM</span></button>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-mute" type="button" aria-label="Silenciar sonido" aria-pressed="false" title="Silenciar sonido (M)">🔊</button>
+          <button class="icon-btn" id="btn-pause" type="button" aria-label="Pausar partida" hidden>⏸</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hud" id="hud" aria-label="Estado de la partida" hidden>
+          <div class="hud-item hud-score">
+            <span class="hud-label">PUNTOS</span>
+            <strong id="hud-score">0</strong>
+          </div>
+          <div class="hud-item hud-level">
+            <span class="hud-label">NIVEL <b id="hud-level">01</b></span>
+            <strong id="hud-level-name">Primer Contacto</strong>
+          </div>
+          <div class="hud-item hud-lives">
+            <span class="hud-label">VIDAS</span>
+            <strong id="hud-lives">♥♥♥</strong>
+          </div>
+          <div class="hud-item hud-combo" id="hud-combo-wrap">
+            <span class="hud-label">COMBO</span>
+            <strong id="hud-combo">x1.0</strong>
+          </div>
+          <div class="hud-powerups" id="hud-powerups" aria-live="polite"></div>
+        </section>
+
+        <div class="stage" id="stage">
+          <canvas id="game" width="960" height="640" aria-label="Campo de juego ARKASTIM. Controla la paleta con el ratón, el dedo o las flechas del teclado."></canvas>
+
+          <div class="overlay" id="overlay">
+            <section class="screen screen-menu" id="screen-menu" aria-labelledby="menu-title">
+              <div class="menu-hero">
+                <p class="eyebrow">ARCADE · 10 NIVELES · PWA</p>
+                <h1 class="logo" id="menu-title">ARKA<span>STIM</span></h1>
+                <p class="tagline">ROMPE · REBOTA · REPITE</p>
+                <div class="menu-actions">
+                  <button class="btn btn-primary btn-big" id="btn-play" type="button">
+                    <span>JUGAR</span>
+                    <small>CONTINUAR PARTIDA</small>
+                  </button>
+                  <button class="btn" id="btn-levels" type="button">SELECCIONAR NIVEL</button>
+                  <button class="btn btn-ghost" id="btn-howto" type="button">CÓMO JUGAR</button>
+                </div>
+                <div class="menu-meta">
+                  <span class="record">RÉCORD <strong id="menu-highscore">0</strong></span>
+                  <span class="visits" id="visits-badge" hidden></span>
+                </div>
+                <div class="update-prompt" id="update-prompt" hidden>
+                  <span>◉ Nueva versión lista</span>
+                  <button class="btn btn-small btn-primary" id="btn-update" type="button">ACTUALIZAR</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen screen-levels" id="screen-levels" aria-labelledby="levels-title" hidden>
+              <div class="screen-head">
+                <button class="btn btn-ghost btn-small" id="btn-levels-back" type="button">← VOLVER</button>
+                <h2 id="levels-title">SELECCIONA NIVEL</h2>
+                <span class="screen-note">Se desbloquean al completar</span>
+              </div>
+              <div class="level-grid" id="level-grid"></div>
+            </section>
+
+            <section class="screen screen-panel" id="screen-pause" aria-labelledby="pause-title" hidden>
+              <div class="panel">
+                <p class="eyebrow">SISTEMA EN ESPERA</p>
+                <h2 id="pause-title">PAUSA</h2>
+                <p class="panel-copy">La partida está congelada. Nada se actualiza hasta que vuelvas.</p>
+                <div class="panel-actions">
+                  <button class="btn btn-primary" id="btn-resume" type="button">CONTINUAR</button>
+                  <button class="btn" id="btn-restart" type="button">REINICIAR PARTIDA</button>
+                  <button class="btn btn-ghost" id="btn-pause-menu" type="button">MENÚ PRINCIPAL</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen screen-panel" id="screen-gameover" aria-labelledby="gameover-title" hidden>
+              <div class="panel panel-result">
+                <p class="eyebrow">FIN DE LA PARTIDA</p>
+                <h2 class="result-title is-danger" id="gameover-title">GAME OVER</h2>
+                <p class="panel-copy" id="gameover-level">01 · Primer Contacto</p>
+                <div class="result-stats">
+                  <div><span>PUNTOS</span><strong id="gameover-score">0</strong></div>
+                  <div><span>RÉCORD</span><strong id="gameover-highscore">0</strong></div>
+                </div>
+                <p class="record-badge" id="gameover-record" hidden>NUEVO RÉCORD</p>
+                <div class="ad-slot ad-slot--panel" data-ad="interstitial" id="ad-gameover" hidden></div>
+                <div class="panel-actions">
+                  <button class="btn btn-primary" id="btn-retry" type="button">REINTENTAR</button>
+                  <button class="btn btn-ghost" id="btn-gameover-menu" type="button">MENÚ</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen screen-panel" id="screen-levelend" aria-labelledby="levelend-title" hidden>
+              <div class="panel panel-result">
+                <p class="eyebrow" id="levelend-subtitle">01 · Primer Contacto</p>
+                <h2 class="result-title" id="levelend-title">NIVEL COMPLETADO</h2>
+                <div class="result-stats">
+                  <div><span>PUNTOS</span><strong id="levelend-score">0</strong></div>
+                  <div><span>RÉCORD</span><strong id="levelend-highscore">0</strong></div>
+                </div>
+                <p class="record-badge" id="levelend-record" hidden>NUEVO RÉCORD</p>
+                <div class="ad-slot ad-slot--panel" data-ad="interstitial" id="ad-levelend" hidden></div>
+                <div class="panel-actions">
+                  <button class="btn btn-primary" id="btn-next" type="button">SIGUIENTE NIVEL</button>
+                  <button class="btn btn-ghost" id="btn-levelend-menu" type="button">MENÚ</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="ad-slot ad-slot--banner" id="ad-banner" data-ad="banner" aria-label="Publicidad" hidden></div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <strong>ARKASTIM</strong>
+          <span>© <span id="year">2026</span> estimprog</span>
+        </div>
+        <nav class="footer-links" id="footer-links" aria-label="Enlaces legales">
+          <button type="button" data-legal="privacy">Privacidad</button>
+          <button type="button" data-legal="cookies">Cookies</button>
+          <button type="button" data-legal="legal">Aviso legal</button>
+          <button type="button" id="btn-cookie-settings">Configurar cookies</button>
+        </nav>
+        <div class="footer-meta">
+          <a href="https://github.io" target="_blank" rel="noopener noreferrer">github.io</a>
+          <span id="app-version"></span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
+      <div class="cookie-copy">
+        <h2 id="cookie-title">Cookies y publicidad</h2>
+        <p id="cookie-desc">Usamos almacenamiento local para tu progreso y, sólo si aceptas, cookies de Google AdSense para anuncios. Puedes aceptar, rechazar o configurar. El juego funciona igual sin publicidad.</p>
+      </div>
+      <div class="cookie-actions">
+        <button class="btn btn-small btn-primary" id="cookie-accept" type="button">Aceptar</button>
+        <button class="btn btn-small" id="cookie-reject" type="button">Rechazar</button>
+        <button class="btn btn-small btn-ghost" id="cookie-config" type="button">Configurar</button>
+      </div>
+    </div>
+
+    <dialog class="modal" id="modal" aria-labelledby="modal-title">
+      <div class="modal-inner">
+        <header class="modal-head">
+          <h2 id="modal-title"></h2>
+          <button class="icon-btn" id="modal-close" type="button" aria-label="Cerrar">✕</button>
+        </header>
+        <div class="modal-body" id="modal-body"></div>
+        <footer class="modal-footer" id="modal-footer" hidden></footer>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
