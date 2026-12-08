@@ -7,8 +7,8 @@ export const LEGAL_TITLES: Record<LegalKind, string> = {
 };
 
 export const CONTACT_EMAIL = 'estimprog@gmail.com';
-export const DEVELOPER_SITE = 'https://github.io';
-export const REPOSITORY_URL = 'https://github.com';
+export const DEVELOPER_SITE = 'https://estimprog-del.github.io/arkastim/';
+export const REPOSITORY_URL = 'https://github.com/estimprog-del/arkastim';
 export const LAST_UPDATED = 'Diciembre de 2026';
 
 const CONTACT_LINK = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;

@@ -3,8 +3,9 @@
 **Arcade moderno de rompe-ladrillos** hecho con HTML5 Canvas, TypeScript y Vite. 10 niveles, power-ups, fondos generados por código, audio sintetizado, PWA offline y despliegue automático en GitHub Pages.
 
 - **Desarrollador:** estimprog · estimprog@gmail.com
-- **Sitio:** https://github.io
-- **Despliegue previsto:** `https://<usuario>.github.io/arkastim/`
+- **Sitio:** https://estimprog-del.github.io/arkastim/
+- **Repositorio:** https://github.com/estimprog-del/arkastim
+- **Despliegue previsto:** `https://estimprog-del.github.io/arkastim/`
 
 ---
 
@@ -52,7 +53,7 @@
 ## Instalación
 
 ```bash
-git clone <tu-repositorio>
+git clone https://github.com/estimprog-del/arkastim.git
 cd arkastim
 npm install
 cp .env.example .env   # en Windows: copy .env.example .env
@@ -190,7 +191,7 @@ GET https://abacus.jasoncameron.dev/hit/<namespace>/<key>
    - Secrets: `VITE_ADSENSE_CLIENT_ID`, `VITE_ADSENSE_SLOT_BANNER`, `VITE_ADSENSE_SLOT_INTERSTITIAL`.
    - Variables (opcionales): `VITE_VISITS_NAMESPACE`, `VITE_VISITS_KEY`.
 4. Haz `push` a `main`. El workflow `.github/workflows/deploy.yml` instala, compila y publica `dist`.
-5. La app quedará en `https://<usuario>.github.io/arkastim/`.
+5. La app quedará en `https://estimprog-del.github.io/arkastim/`.
 
 ### Si el repositorio no se llama `arkastim`
 
