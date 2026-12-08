@@ -152,6 +152,7 @@ export class Game {
 
   private rafId = 0;
   private running = false;
+  private resizeQueued = false;
   private lastTs = 0;
   private accumulator = 0;
   private elapsed = 0;
@@ -184,7 +185,7 @@ export class Game {
     if (typeof ResizeObserver !== 'undefined') {
       const parent = canvas.parentElement;
       if (parent) {
-        this.resizeObserver = new ResizeObserver(() => this.resize());
+        this.resizeObserver = new ResizeObserver(() => this.queueResize());
         this.resizeObserver.observe(parent);
       }
     }
@@ -215,6 +216,15 @@ export class Game {
   }
 
   private onWindowResize = (): void => this.resize();
+
+  private queueResize(): void {
+    if (this.resizeQueued) return;
+    this.resizeQueued = true;
+    requestAnimationFrame(() => {
+      this.resizeQueued = false;
+      this.resize();
+    });
+  }
 
   private onVisibilityChange = (): void => {
     if (document.hidden && this.state === 'PLAYING') this.pause();
